@@ -1,0 +1,155 @@
+{
+  "nav": {
+    "main": "主要導覽",
+    "home": "首頁",
+    "listening": "聽力練習",
+    "roadmap": "未來規劃",
+    "start": "開始練習"
+  },
+  "language": {
+    "label": "介面語言"
+  },
+  "home": {
+    "eyebrow": "用更從容的方式練習聽力",
+    "hero": {
+      "title": "專心聽，找到自己的節奏。",
+      "description": "從一句一句開始建立聽力信心。跟著音樂練習，留意細節，有空時累積一點進步。",
+      "cta": "進入聽力練習",
+      "secondary": "了解練習方式",
+      "note": "無需註冊，也沒有壓力。聽聽聲音，再填上下一處空格。"
+    },
+    "art": {
+      "kicker": "今天的練習",
+      "title": "踏出一小步，聽得更清楚。",
+      "tag": "準備版",
+      "line1": "讓清晨",
+      "line2": "走進來。",
+      "hint": "聆聽 · 填空 · 檢查"
+    },
+    "stats": {
+      "languages": "種介面語言",
+      "versions": "種練習長度",
+      "pace": "照你的步調練習"
+    },
+    "how": {
+      "eyebrow": "適合日常生活的練習",
+      "title": "每天幾分鐘，\n也能有所進步。",
+      "description": "短而可重複的練習，幫助你留意第一次聆聽時容易錯過的詞。"
+    },
+    "features": {
+      "listen": {
+        "title": "從聲音開始",
+        "body": "可以先做簡短暖身，也可以完整練習一首曲目。想再聽的片段，隨時重播。",
+        "link": "試試播放器"
+      },
+      "notice": {
+        "title": "聽出遺漏的詞",
+        "body": "邊聽邊填寫空缺，完成後檢查答案，在原句中認識這些詞。"
+      },
+      "return": {
+        "title": "下次接著練",
+        "body": "介面語言、字級、練習版本和答案會保存在目前的瀏覽器中。"
+      }
+    },
+    "roadmap": {
+      "eyebrow": "分階段，認真做好",
+      "title": "從這裡開始，\n還有更多可能。",
+      "description": "第一階段專注於聽力練習。之後希望逐步加入更完整的學習工具。",
+      "phase": "第二階段 · 未來規劃",
+      "mock": {
+        "title": "還原機考體驗的模擬考試",
+        "body": "練習考試介面操作、文字標註和便箋。"
+      },
+      "themes": {
+        "title": "練習與考試主題",
+        "body": "可選擇舒適的練習介面或專注的考試版面。"
+      },
+      "classes": {
+        "title": "教師與學生空間",
+        "body": "建立班級、邀請學生並安排模擬考試。"
+      },
+      "insights": {
+        "title": "學習進度與評分",
+        "body": "回顧答題紀錄、匯入歷史資料並取得實用回饋。"
+      },
+      "speaking": {
+        "title": "即時口說練習",
+        "body": "與 AI 導師或教師進行對話練習。"
+      }
+    },
+    "closing": {
+      "eyebrow": "下一次練習已準備好",
+      "title": "準備好了，就開始。",
+      "cta": "進入聽力練習"
+    }
+  },
+  "footer": {
+    "note": "穩定的小練習，陪你走向更流利的表達。",
+    "font": "字級",
+    "complete": "已完成",
+    "clear": "清空答案",
+    "check": "檢查答案",
+    "position": "{{title}} · {{version}} — {{current}} / {{total}}"
+  },
+  "brand": {
+    "listening": "聽力"
+  },
+  "library": {
+    "search": "尋找練習",
+    "searchPlaceholder": "搜尋練習",
+    "searchBy": "搜尋方式",
+    "byName": "練習名稱",
+    "byNumber": "練習序號",
+    "random": "隨機選擇練習",
+    "title": "練習庫",
+    "localNote": "進度保存在此裝置",
+    "noResults": "沒有符合條件的練習。",
+    "count": "{{count}} 個練習",
+    "track": "聽力練習"
+  },
+  "listening": {
+    "loading": "正在載入練習…",
+    "loadingLines": "正在準備練習內容…",
+    "noExercises": "暫時還沒有可用練習。",
+    "loadError": "無法載入練習庫，請稍後再試。"
+  },
+  "player": {
+    "audioPlayer": "音訊播放器",
+    "versionGroup": "音訊版本",
+    "full": "完整版",
+    "prep": "準備版",
+    "fullTag": "完整",
+    "prepTag": "暖身",
+    "ready": "準備開始",
+    "playing": "正在播放",
+    "paused": "已暫停",
+    "play": "播放",
+    "pause": "暫停",
+    "rewind": "倒退 5 秒",
+    "forward": "快轉 5 秒",
+    "speedLabel": "播放速度",
+    "restart": "從頭播放",
+    "progress": "音訊進度",
+    "audioMissing": "這組示例尚未加入音訊。請在練習資料中填入已取得授權的音訊檔路徑以啟用播放。",
+    "audioError": "無法播放此音訊，請檢查檔案路徑和格式。"
+  },
+  "lyrics": {
+    "eyebrow": "聽力練習",
+    "title": "跟上每一句。",
+    "instructions": "先聽一遍，感受語句，再填寫聽到的詞。按 Enter 或 Tab 移到下一處填空。",
+    "transcript": "練習歌詞",
+    "tip": "提示：檢查答案後試著朗讀整句，節奏能幫助你記住這些詞。",
+    "blank": "第 {{number}} 處填空"
+  },
+  "feedback": {
+    "allCorrect": "全部 {{total}} 題正確，聽得真準。",
+    "result": "{{total}} 題中答對 {{correct}} 題。",
+    "correctWord": "正確答案：{{answer}}",
+    "draft": "答案已保存在此裝置。"
+  },
+  "font": {
+    "small": "小字級",
+    "medium": "中字級",
+    "large": "大字級"
+  }
+}

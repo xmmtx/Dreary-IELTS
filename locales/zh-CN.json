@@ -1,0 +1,155 @@
+{
+  "nav": {
+    "main": "主导航",
+    "home": "首页",
+    "listening": "听力练习",
+    "roadmap": "未来规划",
+    "start": "开始练习"
+  },
+  "language": {
+    "label": "界面语言"
+  },
+  "home": {
+    "eyebrow": "用更从容的方式练耳朵",
+    "hero": {
+      "title": "认真听，找到自己的节奏。",
+      "description": "从一句一句开始建立听力信心。跟着音乐练习，留意细节，有空时积累一点进步。",
+      "cta": "进入听力练习",
+      "secondary": "了解练习方式",
+      "note": "无需注册，也没有压力。听一听声音，再填上下一处空白。"
+    },
+    "art": {
+      "kicker": "今天的练习",
+      "title": "迈出一小步，听得更清楚。",
+      "tag": "准备版",
+      "line1": "让清晨",
+      "line2": "走进来。",
+      "hint": "聆听 · 填空 · 检查"
+    },
+    "stats": {
+      "languages": "种界面语言",
+      "versions": "种练习长度",
+      "pace": "按你的节奏练习"
+    },
+    "how": {
+      "eyebrow": "适合日常生活的练习",
+      "title": "每天几分钟，\n也能有所进步。",
+      "description": "短而可重复的练习，帮你留意第一次聆听时容易错过的词。"
+    },
+    "features": {
+      "listen": {
+        "title": "从声音开始",
+        "body": "可以先做简短热身，也可以完整练习一首曲目。想再听的片段，随时重播。",
+        "link": "试试播放器"
+      },
+      "notice": {
+        "title": "听出遗漏的词",
+        "body": "边听边填写空缺，完成后检查答案，在原句中认识这些词。"
+      },
+      "return": {
+        "title": "下次接着练",
+        "body": "界面语言、字号、练习版本和答案会保存在当前浏览器中。"
+      }
+    },
+    "roadmap": {
+      "eyebrow": "分阶段，认真做好",
+      "title": "从这里开始，\n还有更多可能。",
+      "description": "第一阶段专注于听力练习。之后希望逐步加入更完整的学习工具。",
+      "phase": "第二阶段 · 未来规划",
+      "mock": {
+        "title": "还原机考体验的模拟考试",
+        "body": "练习考试界面操作、文本标注和便笺。"
+      },
+      "themes": {
+        "title": "练习与考试主题",
+        "body": "可选择舒适的练习界面或专注的考试布局。"
+      },
+      "classes": {
+        "title": "教师与学生空间",
+        "body": "创建班级、邀请学生并组织模拟考试。"
+      },
+      "insights": {
+        "title": "学习进度与评分",
+        "body": "回顾答题记录、导入历史数据并获得有用反馈。"
+      },
+      "speaking": {
+        "title": "实时口语练习",
+        "body": "与 AI 导师或教师进行对话练习。"
+      }
+    },
+    "closing": {
+      "eyebrow": "下一次练习已准备好",
+      "title": "准备好了，就开始。",
+      "cta": "进入听力练习"
+    }
+  },
+  "footer": {
+    "note": "稳定的小练习，陪你走向更流利的表达。",
+    "font": "字号",
+    "complete": "已完成",
+    "clear": "清空答案",
+    "check": "检查答案",
+    "position": "{{title}} · {{version}} — {{current}} / {{total}}"
+  },
+  "brand": {
+    "listening": "听力"
+  },
+  "library": {
+    "search": "查找练习",
+    "searchPlaceholder": "搜索练习",
+    "searchBy": "搜索方式",
+    "byName": "练习名称",
+    "byNumber": "练习序号",
+    "random": "随机选择练习",
+    "title": "练习库",
+    "localNote": "进度保存在此设备",
+    "noResults": "没有符合条件的练习。",
+    "count": "{{count}} 个练习",
+    "track": "听力练习"
+  },
+  "listening": {
+    "loading": "正在加载练习…",
+    "loadingLines": "正在准备练习内容…",
+    "noExercises": "暂时还没有可用练习。",
+    "loadError": "无法加载练习库，请稍后重试。"
+  },
+  "player": {
+    "audioPlayer": "音频播放器",
+    "versionGroup": "音频版本",
+    "full": "完整版",
+    "prep": "准备版",
+    "fullTag": "完整",
+    "prepTag": "热身",
+    "ready": "准备开始",
+    "playing": "正在播放",
+    "paused": "已暂停",
+    "play": "播放",
+    "pause": "暂停",
+    "rewind": "快退 5 秒",
+    "forward": "快进 5 秒",
+    "speedLabel": "播放倍速",
+    "restart": "从头播放",
+    "progress": "音频进度",
+    "audioMissing": "这组示例尚未添加音频。请在练习数据中填写已获授权的音频文件路径以启用播放。",
+    "audioError": "无法播放此音频，请检查文件路径和格式。"
+  },
+  "lyrics": {
+    "eyebrow": "听力练习",
+    "title": "跟上每一句。",
+    "instructions": "先听一遍，感受语句，再填写听到的词。按 Enter 或 Tab 移到下一处填空。",
+    "transcript": "练习歌词",
+    "tip": "提示：检查答案后试着朗读整句，节奏能帮你记住这些词。",
+    "blank": "第 {{number}} 处填空"
+  },
+  "feedback": {
+    "allCorrect": "全部 {{total}} 题正确，听得真准。",
+    "result": "{{total}} 题中答对 {{correct}} 题。",
+    "correctWord": "正确答案：{{answer}}",
+    "draft": "答案已保存在此设备。"
+  },
+  "font": {
+    "small": "小字号",
+    "medium": "中字号",
+    "large": "大字号"
+  }
+}

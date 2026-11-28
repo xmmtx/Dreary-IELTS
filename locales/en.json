@@ -1,0 +1,155 @@
+{
+  "nav": {
+    "main": "Main navigation",
+    "home": "Home",
+    "listening": "Listening",
+    "roadmap": "Roadmap",
+    "start": "Start practicing"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "home": {
+    "eyebrow": "A quieter way to train your ear",
+    "hero": {
+      "title": "Listen closely. Find your flow.",
+      "description": "Build listening confidence one line at a time. Practice with music, notice the details, and make a little progress whenever you have a moment.",
+      "cta": "Open listening practice",
+      "secondary": "How it works",
+      "note": "No sign-up. No pressure. Just you, the sound, and the next blank."
+    },
+    "art": {
+      "kicker": "TODAY'S PRACTICE",
+      "title": "Small steps, clearer listening.",
+      "tag": "PREP VERSION",
+      "line1": "Let the morning",
+      "line2": "in.",
+      "hint": "Listen · Fill · Check"
+    },
+    "stats": {
+      "languages": "interface languages",
+      "versions": "ways to practice each track",
+      "pace": "your pace, your place"
+    },
+    "how": {
+      "eyebrow": "A practice that fits real life",
+      "title": "A few minutes can\nmake a difference.",
+      "description": "Short, repeatable sessions help you focus on the words that slip by the first time."
+    },
+    "features": {
+      "listen": {
+        "title": "Start with the sound",
+        "body": "Choose a short warm-up or settle into the full track. Replay the moments you want to hear again.",
+        "link": "Explore the player"
+      },
+      "notice": {
+        "title": "Catch what you missed",
+        "body": "Fill the gaps as you listen, then check your answers and see the words in context."
+      },
+      "return": {
+        "title": "Pick up where you left off",
+        "body": "Your language, display size, version, and answers stay in this browser for your next session."
+      }
+    },
+    "roadmap": {
+      "eyebrow": "Built in thoughtful stages",
+      "title": "A little now.\nA lot ahead.",
+      "description": "The first release is focused on listening practice. These are the larger learning tools we hope to grow into next.",
+      "phase": "PHASE 02 · THE ROAD AHEAD",
+      "mock": {
+        "title": "Authentic computer-delivered mock exams",
+        "body": "Practice with exam-style tools, highlighting, and notes."
+      },
+      "themes": {
+        "title": "Practice and exam themes",
+        "body": "Choose a comfortable practice view or a focused exam layout."
+      },
+      "classes": {
+        "title": "Teacher and student spaces",
+        "body": "Organize classes, invite learners, and coordinate mock sessions."
+      },
+      "insights": {
+        "title": "Progress insights and scoring",
+        "body": "Review answer history, import records, and get useful feedback."
+      },
+      "speaking": {
+        "title": "Live speaking practice",
+        "body": "Practice conversations with an AI tutor or a teacher."
+      }
+    },
+    "closing": {
+      "eyebrow": "Your next session is ready",
+      "title": "Ready when you are.",
+      "cta": "Go to listening"
+    }
+  },
+  "footer": {
+    "note": "A small, steady practice for the long road to fluency.",
+    "font": "Text size",
+    "complete": "completed",
+    "clear": "Clear answers",
+    "check": "Check answers",
+    "position": "{{title}} · {{version}} — {{current}} / {{total}}"
+  },
+  "brand": {
+    "listening": "Listening"
+  },
+  "library": {
+    "search": "Find an exercise",
+    "searchPlaceholder": "Search exercises",
+    "searchBy": "Search by",
+    "byName": "Exercise name",
+    "byNumber": "Exercise number",
+    "random": "Choose a random exercise",
+    "title": "YOUR LIBRARY",
+    "localNote": "Your progress stays on this device",
+    "noResults": "No exercises match that search.",
+    "count": "{{count}} EXERCISES",
+    "track": "Listening practice"
+  },
+  "listening": {
+    "loading": "Loading practice…",
+    "loadingLines": "Preparing your exercise…",
+    "noExercises": "No exercises are available yet.",
+    "loadError": "The exercise library could not be loaded. Please try again."
+  },
+  "player": {
+    "audioPlayer": "Audio player",
+    "versionGroup": "Audio version",
+    "full": "Full version",
+    "prep": "Prep version",
+    "fullTag": "FULL",
+    "prepTag": "WARM-UP",
+    "ready": "Ready to practice",
+    "playing": "Playing",
+    "paused": "Paused",
+    "play": "Play",
+    "pause": "Pause",
+    "rewind": "Rewind 5 seconds",
+    "forward": "Forward 5 seconds",
+    "speedLabel": "Playback speed",
+    "restart": "Restart",
+    "progress": "Audio progress",
+    "audioMissing": "Audio for this sample has not been added yet. Add a licensed audio file to the exercise data to enable playback.",
+    "audioError": "This audio file could not be played. Check the file path and format."
+  },
+  "lyrics": {
+    "eyebrow": "LISTENING PRACTICE",
+    "title": "Stay with the line.",
+    "instructions": "Listen once for the feeling, then fill in the words you hear. Press Enter or Tab to move to the next gap.",
+    "transcript": "PRACTICE LYRICS",
+    "tip": "Tip: say the line out loud after you check it. Rhythm helps the words stay with you.",
+    "blank": "Blank {{number}}"
+  },
+  "feedback": {
+    "allCorrect": "All {{total}} answers are correct. Nicely heard.",
+    "result": "{{correct}} of {{total}} answers are correct.",
+    "correctWord": "Answer: {{answer}}",
+    "draft": "Answers are saved on this device."
+  },
+  "font": {
+    "small": "Small text",
+    "medium": "Medium text",
+    "large": "Large text"
+  }
+}

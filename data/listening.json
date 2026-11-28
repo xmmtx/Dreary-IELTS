@@ -1,0 +1,94 @@
+{
+  "exercises": [
+    {
+      "id": "first-quiet-hour",
+      "index": 1,
+      "title": "The First Quiet Hour",
+      "localizedTitles": {
+        "zh-CN": "清晨的第一段静谧",
+        "zh-TW": "清晨的第一段靜謐"
+      },
+      "versions": {
+        "full": {
+          "audio": null,
+          "lyrics": [
+            "Morning light is drawing gold across the {{floor}}.",
+            "I count the little sounds that make the day feel {{new}}.",
+            "The kettle starts its soft and steady {{song}}.",
+            "I leave the rush outside and turn the handle {{slowly}}.",
+            "One open window lets the cool air find its {{way}}.",
+            "I give the morning room to {{stay}}."
+          ]
+        },
+        "prep": {
+          "audio": null,
+          "lyrics": [
+            "Morning light is drawing gold across the {{floor}}.",
+            "I count the little sounds that make the day feel {{new}}.",
+            "The kettle starts its soft and steady {{song}}."
+          ]
+        }
+      }
+    },
+    {
+      "id": "paper-lantern-weather",
+      "index": 2,
+      "title": "Paper Lantern Weather",
+      "localizedTitles": {
+        "zh-CN": "纸灯笼与晴雨",
+        "zh-TW": "紙燈籠與晴雨"
+      },
+      "versions": {
+        "full": {
+          "audio": null,
+          "lyrics": [
+            "Rain writes little rivers on the station {{glass}}.",
+            "A paper lantern glows above the platform {{stairs}}.",
+            "We trade a story while the evening trains roll {{by}}.",
+            "The clouds move on and leave a blue line in the {{sky}}.",
+            "Your yellow umbrella leans against the {{door}}.",
+            "The city feels like somewhere I have been {{before}}."
+          ]
+        },
+        "prep": {
+          "audio": null,
+          "lyrics": [
+            "Rain writes little rivers on the station {{glass}}.",
+            "A paper lantern glows above the platform {{stairs}}.",
+            "We trade a story while the evening trains roll {{by}}."
+          ]
+        }
+      }
+    },
+    {
+      "id": "long-way-home",
+      "index": 3,
+      "title": "The Long Way Home",
+      "localizedTitles": {
+        "zh-CN": "绕远一点回家",
+        "zh-TW": "繞遠一點回家"
+      },
+      "versions": {
+        "full": {
+          "audio": null,
+          "lyrics": [
+            "I take the road that follows where the old trees {{bend}}.",
+            "The corner shop is closing, but the lights are on {{again}}.",
+            "A bicycle bell becomes a bright and passing {{chime}}.",
+            "I let the evening carry every thought I couldn't {{name}}.",
+            "The longest way is sometimes how the day can {{end}}.",
+            "And every quiet street can turn a stranger to a {{friend}}."
+          ]
+        },
+        "prep": {
+          "audio": null,
+          "lyrics": [
+            "I take the road that follows where the old trees {{bend}}.",
+            "The corner shop is closing, but the lights are on {{again}}.",
+            "A bicycle bell becomes a bright and passing {{chime}}."
+          ]
+        }
+      }
+    }
+  ]
+}
