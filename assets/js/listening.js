@@ -74,6 +74,11 @@
     return (exercise.localizedTitles && exercise.localizedTitles[locale]) || exercise.title;
   }
 
+  function exerciseSubtitle(exercise) {
+    const locale = i18n() ? i18n().getLanguage() : "en";
+    return locale === "en" ? t("library.track") : (exercise.title || t("library.track"));
+  }
+
   function answerKey(exerciseId, version) {
     return ANSWER_PREFIX + exerciseId + ":" + version;
   }
@@ -138,7 +143,7 @@
       title.textContent = localizedTitle(exercise);
       const subtitle = document.createElement("span");
       subtitle.className = "exercise-subtitle";
-      subtitle.textContent = t("library.track");
+      subtitle.textContent = exerciseSubtitle(exercise);
       copy.append(title, subtitle);
       const activeMark = document.createElement("span");
       activeMark.className = "exercise-active-mark";

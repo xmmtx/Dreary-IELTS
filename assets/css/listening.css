@@ -40,20 +40,13 @@
   gap: 9px;
 }
 
-.sidebar-brand .brand-mark {
-  width: 30px;
+.sidebar-brand-logo {
+  width: 110px;
   height: 30px;
-  background: #d4e8d8;
-  color: var(--sidebar-bg);
-  font-size: 15px;
-}
-
-.sidebar-brand-name {
-  color: var(--sidebar-text);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+  --brand-circle: #d4e8d8;
+  --brand-mark-ink: var(--sidebar-bg);
+  --brand-word: var(--sidebar-text);
+  --brand-accent: #a9d1b4;
 }
 
 .sidebar-brand-section {

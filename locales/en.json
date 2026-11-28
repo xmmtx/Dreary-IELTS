@@ -9,6 +9,10 @@
   "language": {
     "label": "Language"
   },
+  "pageTitle": {
+    "home": "Dreary IELTS — Listen with intent",
+    "listening": "Listening Practice — Dreary IELTS"
+  },
   "home": {
     "eyebrow": "A quieter way to train your ear",
     "hero": {
@@ -102,7 +106,7 @@
     "localNote": "Your progress stays on this device",
     "noResults": "No exercises match that search.",
     "count": "{{count}} EXERCISES",
-    "track": "Listening practice"
+    "track": "English Practice"
   },
   "listening": {
     "loading": "Loading practice…",

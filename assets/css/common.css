@@ -105,34 +105,19 @@ select:focus-visible {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   color: var(--text-primary);
   white-space: nowrap;
 }
 
-.brand-mark {
-  display: inline-grid;
-  width: 36px;
+.brand-logo {
+  display: block;
+  width: 132px;
   height: 36px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--accent-color);
-  color: #fffefa;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.08em;
-}
-
-.brand-name {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.brand-name span {
-  color: var(--accent-color);
-  font-weight: 500;
+  flex: none;
+  --brand-circle: var(--accent-color);
+  --brand-mark-ink: #fffefa;
+  --brand-word: var(--text-primary);
+  --brand-accent: var(--accent-color);
 }
 
 .language-control {
