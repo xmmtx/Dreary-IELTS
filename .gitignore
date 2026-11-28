@@ -1,3 +1,32 @@
-Dreary-IELTS.rar
+# ─── IDE ───
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# ─── OS ───
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
+*~
+
+# ─── Logs ───
+logs/
+*.log
+hs_err_pid*
+
+# ─── Misc ───
+*.zip
+*.rar
+*.7z
+output/
+reference/
+
+# ─── Audios ───
 assets/audio/*.flac
 assets/audio/*.mp3
