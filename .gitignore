@@ -27,6 +27,6 @@ hs_err_pid*
 output/
 reference/
 
-# ─── Audios ───
+# ─── Audio ───
 assets/audio/*.flac
 assets/audio/*.mp3
