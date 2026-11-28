@@ -96,10 +96,7 @@
   },
   "library": {
     "search": "Find an exercise",
-    "searchPlaceholder": "Search exercises",
-    "searchBy": "Search by",
-    "byName": "Exercise name",
-    "byNumber": "Exercise number",
+    "searchPlaceholder": "Search by name or number",
     "random": "Choose a random exercise",
     "title": "YOUR LIBRARY",
     "localNote": "Your progress stays on this device",

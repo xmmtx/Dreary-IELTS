@@ -3,6 +3,7 @@
 
   const STORAGE_KEY = "dreary-ielts:language";
   const SUPPORTED = ["zh-CN", "zh-TW", "en"];
+  const LANGUAGE_BADGES = { "zh-CN": "简体", "zh-TW": "繁體", en: "EN" };
   const dictionaries = {};
   let activeLocale = "en";
 
@@ -84,13 +85,118 @@
       });
     });
     document.documentElement.lang = activeLocale;
-    const selector = document.getElementById("language-select");
-    if (selector) selector.value = activeLocale;
+    updateLanguagePickers();
+  }
+
+  function updateLanguagePickers() {
+    document.querySelectorAll("[data-language-picker]").forEach(function (picker) {
+      const current = picker.querySelector("[data-language-current]");
+      if (current) current.textContent = LANGUAGE_BADGES[activeLocale] || LANGUAGE_BADGES.en;
+      picker.querySelectorAll("[data-language-option]").forEach(function (option) {
+        option.setAttribute("aria-selected", option.dataset.locale === activeLocale ? "true" : "false");
+      });
+    });
+  }
+
+  function pickerOptions(picker) {
+    return Array.from(picker.querySelectorAll("[data-language-option]"));
+  }
+
+  function setPickerOpen(picker, open, returnFocus, immediate) {
+    const trigger = picker.querySelector(".language-trigger");
+    const menu = picker.querySelector(".language-menu");
+    if (!trigger || !menu) return;
+    if (picker.closeTimer) window.clearTimeout(picker.closeTimer);
+
+    if (open) {
+      menu.hidden = false;
+      picker.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+      if (immediate) picker.classList.add("without-motion");
+      if (immediate) menu.setAttribute("data-open", "true");
+      window.requestAnimationFrame(function () {
+        if (immediate) window.requestAnimationFrame(function () { picker.classList.remove("without-motion"); });
+        else if (picker.classList.contains("is-open")) menu.setAttribute("data-open", "true");
+      });
+      return;
+    }
+
+    if (immediate) picker.classList.add("without-motion");
+    picker.classList.remove("is-open");
+    trigger.setAttribute("aria-expanded", "false");
+    menu.removeAttribute("data-open");
+    if (immediate) {
+      menu.hidden = true;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () { picker.classList.remove("without-motion"); });
+      });
+    } else {
+      picker.closeTimer = window.setTimeout(function () {
+        if (!picker.classList.contains("is-open")) menu.hidden = true;
+      }, 180);
+    }
+    if (returnFocus) trigger.focus();
+  }
+
+  function wireLanguagePickers() {
+    document.querySelectorAll("[data-language-picker]").forEach(function (picker) {
+      const trigger = picker.querySelector(".language-trigger");
+      const menu = picker.querySelector(".language-menu");
+      const options = pickerOptions(picker);
+      if (!trigger || !menu) return;
+
+      trigger.addEventListener("click", function (event) {
+        setPickerOpen(picker, trigger.getAttribute("aria-expanded") !== "true", false, event.detail === 0);
+      });
+      trigger.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && trigger.getAttribute("aria-expanded") === "true") {
+          event.preventDefault();
+          setPickerOpen(picker, false, true, true);
+          return;
+        }
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        event.preventDefault();
+        setPickerOpen(picker, true, false, true);
+        const selected = options.find(function (option) { return option.dataset.locale === activeLocale; });
+        (selected || options[0])?.focus();
+      });
+
+      options.forEach(function (option, index) {
+        option.addEventListener("click", function (event) {
+          setPickerOpen(picker, false, true, event.detail === 0);
+          setLanguage(option.dataset.locale);
+        });
+        option.addEventListener("keydown", function (event) {
+          let nextIndex = index;
+          if (event.key === "ArrowDown") nextIndex = (index + 1) % options.length;
+          else if (event.key === "ArrowUp") nextIndex = (index - 1 + options.length) % options.length;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = options.length - 1;
+          else if (event.key === "Escape") {
+            event.preventDefault();
+            setPickerOpen(picker, false, true, true);
+            return;
+          } else if (event.key === "Tab") {
+            setPickerOpen(picker, false, false, true);
+            return;
+          } else return;
+          event.preventDefault();
+          options[nextIndex].focus();
+        });
+      });
+    });
+
+    document.addEventListener("pointerdown", function (event) {
+      document.querySelectorAll("[data-language-picker].is-open").forEach(function (picker) {
+        if (!picker.contains(event.target)) setPickerOpen(picker, false);
+      });
+    });
   }
 
   async function setLanguage(locale) {
     if (!SUPPORTED.includes(locale)) return;
     activeLocale = locale;
+    updateLanguagePickers();
     await loadDictionary(locale);
     try {
       window.localStorage.setItem(STORAGE_KEY, locale);
@@ -103,6 +209,7 @@
 
   const ready = (async function () {
     activeLocale = detectLocale();
+    updateLanguagePickers();
     await loadDictionary(activeLocale);
     if (!dictionaries[activeLocale] || Object.keys(dictionaries[activeLocale]).length === 0) {
       activeLocale = "en";
@@ -111,9 +218,7 @@
     applyTranslations();
   })();
 
-  document.addEventListener("change", function (event) {
-    if (event.target && event.target.id === "language-select") setLanguage(event.target.value);
-  });
+  wireLanguagePickers();
 
   window.drearyI18n = {
     ready: ready,

@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#162823">
     <meta name="description" content="Practice English listening with focused lyric gap-fills.">
     <title>Listening Practice — Dreary IELTS</title>
+    <link rel="icon" href="/assets/images/Favicon.svg" type="image/svg+xml" sizes="any">
     <link rel="stylesheet" href="/assets/css/common.css">
     <link rel="stylesheet" href="/assets/css/listening.css">
     <script src="/assets/js/i18n.js" defer></script>
@@ -27,15 +28,8 @@
           <label class="search-label" for="exercise-search" data-i18n="library.search">Find an exercise</label>
           <div class="search-control">
             <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="exercise-search" type="search" autocomplete="off" placeholder="Search exercises" data-i18n-placeholder="library.searchPlaceholder" aria-label="Search exercises" data-i18n-attr="aria-label:library.search">
+            <input id="exercise-search" type="search" autocomplete="off" placeholder="Search by name or number" data-i18n-placeholder="library.searchPlaceholder" aria-label="Search exercises" data-i18n-attr="aria-label:library.search">
           </div>
-          <label class="filter-control">
-            <span data-i18n="library.searchBy">Search by</span>
-            <select id="search-mode" aria-label="Search mode" data-i18n-attr="aria-label:library.searchBy">
-              <option value="name" data-i18n="library.byName">Exercise name</option>
-              <option value="index" data-i18n="library.byNumber">Exercise number</option>
-            </select>
-          </label>
           <button class="random-button" id="random-exercise" type="button">
             <span class="random-icon" aria-hidden="true">⤨</span>
             <span data-i18n="library.random">Choose a random exercise</span>
@@ -66,27 +60,31 @@
           </div>
           <div class="practice-header-actions">
               <a class="back-home" href="/" aria-label="Back to home" data-i18n-attr="aria-label:nav.home"><span aria-hidden="true">↖</span><span data-i18n="nav.home">Home</span></a>
-            <label class="language-control language-control-dark">
+            <div class="language-control language-control-dark" data-language-picker>
               <span class="sr-only" data-i18n="language.label">Language</span>
-            <select id="language-select" aria-label="Language" data-i18n-attr="aria-label:language.label">
-                <option value="en">EN</option>
-                <option value="zh-CN">简体</option>
-                <option value="zh-TW">繁體</option>
-              </select>
-            </label>
+              <button class="language-trigger" type="button" aria-label="Language" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-options" data-i18n-attr="aria-label:language.label">
+                <span data-language-current>EN</span>
+                <svg class="language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg>
+              </button>
+              <div class="language-menu" id="language-options" role="listbox" aria-label="Language" data-i18n-attr="aria-label:language.label" hidden>
+                <button class="language-option" type="button" role="option" data-language-option data-locale="zh-CN" aria-selected="false"><span>简体中文</span><span class="language-option-check" aria-hidden="true">✓</span></button>
+                <button class="language-option" type="button" role="option" data-language-option data-locale="zh-TW" aria-selected="false"><span>繁體中文</span><span class="language-option-check" aria-hidden="true">✓</span></button>
+                <button class="language-option" type="button" role="option" data-language-option data-locale="en" aria-selected="false"><span>English</span><span class="language-option-check" aria-hidden="true">✓</span></button>
+              </div>
+            </div>
           </div>
         </header>
 
         <section class="player-panel" aria-label="Audio player" data-i18n-attr="aria-label:player.audioPlayer">
           <div class="player-topline">
             <div class="version-switch" role="group" aria-label="Audio version" data-i18n-attr="aria-label:player.versionGroup">
-              <button class="version-button" id="version-full" type="button" data-version="full" aria-pressed="false">
-                <span data-i18n="player.full">Full version</span>
-                <span class="version-duration" data-i18n="player.fullTag">FULL</span>
-              </button>
               <button class="version-button" id="version-prep" type="button" data-version="prep" aria-pressed="true">
                 <span data-i18n="player.prep">Prep version</span>
                 <span class="version-duration" data-i18n="player.prepTag">WARM-UP</span>
+              </button>
+              <button class="version-button" id="version-full" type="button" data-version="full" aria-pressed="false">
+                <span data-i18n="player.full">Full version</span>
+                <span class="version-duration" data-i18n="player.fullTag">FULL</span>
               </button>
             </div>
             <span class="player-status" id="player-status"><i></i><span data-i18n="player.ready">Ready to practice</span></span>
@@ -153,6 +151,7 @@
             <span class="completion-count" id="completion-count">0 / 0 <span data-i18n="footer.complete">completed</span></span>
             <span class="footer-separator footer-separator-wide"></span>
             <span class="track-position" id="track-position">—</span>
+            <a class="icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2024075519号-1</a>
           </div>
           <div class="footer-actions">
             <button class="clear-button" id="clear-answers" type="button"><span aria-hidden="true">↺</span><span data-i18n="footer.clear">Clear answers</span></button>

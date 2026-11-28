@@ -96,10 +96,7 @@
   },
   "library": {
     "search": "查找练习",
-    "searchPlaceholder": "搜索练习",
-    "searchBy": "搜索方式",
-    "byName": "练习名称",
-    "byNumber": "练习序号",
+    "searchPlaceholder": "按练习名或序号搜索",
     "random": "随机选择练习",
     "title": "练习库",
     "localNote": "进度保存在此设备",

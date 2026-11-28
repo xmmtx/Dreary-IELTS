@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  src: url("/assets/fonts/HarmonyOS_SansSC_Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --bg-primary: #f5f3ed;
@@ -23,8 +31,9 @@
   --radius-medium: 18px;
   --radius-large: 28px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-synthesis: none;
+  --font-sans: "HarmonyOS Sans SC", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
+  font-synthesis: weight;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -132,32 +141,143 @@ select:focus-visible {
   align-items: center;
 }
 
-.language-control::after {
-  position: absolute;
-  right: 11px;
-  color: currentColor;
-  content: "⌄";
-  font-size: 11px;
-  pointer-events: none;
-}
-
-.language-control select {
-  min-height: 38px;
-  padding: 0 28px 0 11px;
-  appearance: none;
+.language-trigger {
+  display: inline-flex;
+  min-width: 76px;
+  min-height: 39px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 13px;
   border: 1px solid var(--line-color);
   border-radius: 999px;
-  background: transparent;
+  background: rgba(255, 254, 250, 0.55);
   color: var(--text-primary);
   cursor: pointer;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 650;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
 }
 
-.language-control select:focus-visible,
+.language-trigger:hover {
+  border-color: rgba(38, 114, 91, 0.35);
+  background: var(--bg-card);
+}
+
+.language-trigger:active {
+  transform: scale(0.98);
+}
+
+.language-chevron {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  transition: transform 180ms var(--ease-out);
+}
+
+.language-control.is-open .language-chevron {
+  transform: rotate(180deg);
+}
+
+.language-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  min-width: 164px;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid var(--line-color);
+  border-radius: 15px;
+  background: var(--bg-card);
+  box-shadow: 0 16px 38px rgba(28, 41, 37, 0.15);
+  opacity: 0;
+  transform: translateY(-5px) scale(0.985);
+  transform-origin: top right;
+  transition: opacity 120ms ease-out, transform 135ms var(--ease-out);
+}
+
+.language-control.is-open .language-menu {
+  transition-duration: 160ms, 180ms;
+}
+
+.language-control.without-motion .language-chevron,
+.language-control.without-motion .language-menu {
+  transition: none;
+}
+
+.language-menu[hidden] {
+  display: none;
+}
+
+.language-menu[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.language-option {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.language-option:hover,
+.language-option:focus-visible {
+  background: rgba(38, 114, 91, 0.08);
+}
+
+.language-option[aria-selected="true"] {
+  background: rgba(38, 114, 91, 0.1);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.language-option-check {
+  margin-left: auto;
+  opacity: 0;
+}
+
+.language-option[aria-selected="true"] .language-option-check {
+  opacity: 1;
+}
+
 .speed-control select:focus-visible {
   outline-offset: 2px;
+}
+
+.icp-link {
+  color: var(--text-muted);
+  font-size: 10px;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+
+.icp-link:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-trigger,
+  .language-chevron,
+  .language-menu,
+  .language-option {
+    transition-duration: 0.01ms;
+  }
 }
 
 .button {

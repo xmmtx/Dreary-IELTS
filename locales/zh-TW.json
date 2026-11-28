@@ -96,10 +96,7 @@
   },
   "library": {
     "search": "尋找練習",
-    "searchPlaceholder": "搜尋練習",
-    "searchBy": "搜尋方式",
-    "byName": "練習名稱",
-    "byNumber": "練習序號",
+    "searchPlaceholder": "按練習名稱或序號搜尋",
     "random": "隨機選擇練習",
     "title": "練習庫",
     "localNote": "進度保存在此裝置",

@@ -34,7 +34,6 @@
     version: preferences.version === "full" ? "full" : "prep",
     fontSize: FONT_SIZES.includes(preferences.fontSize) ? preferences.fontSize : "medium",
     playbackRate: [0.75, 1, 1.25, 1.5].includes(Number(preferences.playbackRate)) ? Number(preferences.playbackRate) : 1,
-    searchMode: "name",
     searchQuery: "",
     answers: [],
     checked: false,
@@ -103,10 +102,13 @@
     if (!list) return;
     list.replaceChildren();
     const query = state.searchQuery.trim().toLocaleLowerCase();
+    const indexQuery = query.replace(/^(?:#|no\.?\s*)/i, "").trim().replace(/^0+(?=\d)/, "");
+    const isIndexSearch = /^\d+$/.test(indexQuery);
     const filtered = state.exercises.filter(function (exercise) {
       if (!query) return true;
-      if (state.searchMode === "index") return String(exercise.index).includes(query);
-      return (localizedTitle(exercise) + " " + exercise.title).toLocaleLowerCase().includes(query);
+      if (isIndexSearch) return String(exercise.index).includes(indexQuery);
+      const titles = [exercise.title].concat(Object.values(exercise.localizedTitles || {})).join(" ");
+      return titles.toLocaleLowerCase().includes(query);
     });
     $("#library-count").textContent = t("library.count", { count: filtered.length });
 
@@ -480,10 +482,6 @@
   function wireEvents() {
     $("#exercise-search").addEventListener("input", function (event) {
       state.searchQuery = event.target.value;
-      renderExerciseList();
-    });
-    $("#search-mode").addEventListener("change", function (event) {
-      state.searchMode = event.target.value;
       renderExerciseList();
     });
     $("#random-exercise").addEventListener("click", function () {
