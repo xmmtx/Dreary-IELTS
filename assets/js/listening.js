@@ -393,10 +393,30 @@
     return version && Number.isFinite(Number(version.startSec)) ? Number(version.startSec) : 0;
   }
 
-  function mediaEnd() {
+  function configuredEndSec() {
     const version = activeVersion();
-    if (version && Number.isFinite(Number(version.endSec)) && Number(version.endSec) > 0) return Number(version.endSec);
-    return Number.isFinite(audio.duration) ? audio.duration : 0;
+    if (!version) return 0;
+
+    const endTime = version.endTime;
+    if (endTime && typeof endTime === "object") {
+      const minutes = endTime.minutes === undefined || endTime.minutes === null || endTime.minutes === "" ? 0 : Number(endTime.minutes);
+      const seconds = endTime.seconds === undefined || endTime.seconds === null || endTime.seconds === "" ? 0 : Number(endTime.seconds);
+      if (Number.isFinite(minutes) && minutes >= 0 && Number.isFinite(seconds) && seconds >= 0) {
+        const totalSeconds = Math.floor(minutes * 60 + seconds);
+        if (totalSeconds > 0) return totalSeconds;
+      }
+    }
+
+    const seconds = Number(version.endSec);
+    return Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+  }
+
+  function mediaEnd() {
+    const start = mediaStart();
+    const end = configuredEndSec();
+    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+    if (end > start) return duration > 0 ? Math.min(end, duration) : end;
+    return duration;
   }
 
   function updateProgress() {
@@ -553,8 +573,8 @@
       updateProgress();
     });
     audio.addEventListener("timeupdate", function () {
-      const version = activeVersion();
-      if (version && Number.isFinite(Number(version.endSec)) && Number(version.endSec) > 0 && audio.currentTime >= Number(version.endSec)) {
+      const end = configuredEndSec();
+      if (end > mediaStart() && audio.currentTime >= end) {
         audio.pause();
         audio.currentTime = mediaStart();
       }
