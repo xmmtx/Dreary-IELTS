@@ -374,8 +374,8 @@
       if (!item.element) return;
       item.element.getAnimations().forEach(function (animation) { animation.cancel(); });
       item.element.animate([
-        { opacity: 0, transform: item.from },
-        { opacity: 1, transform: "translate(0, 0) scale(1)" }
+        { transform: item.from },
+        { transform: "translate(0, 0) scale(1)" }
       ], {
         duration: item.duration,
         delay: item.delay,

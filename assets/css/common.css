@@ -26,7 +26,6 @@
   --success-bg: #e4f2e9;
   --error: #ad4a42;
   --error-bg: #fff0ed;
-  --shadow-soft: 0 24px 64px rgba(34, 49, 41, 0.1);
   --radius-small: 10px;
   --radius-medium: 18px;
   --radius-large: 28px;
@@ -36,9 +35,6 @@
   --motion-control: 170ms;
   --motion-menu: 240ms;
   --motion-surface: 230ms;
-  --glass-light: rgba(255, 254, 250, 0.76);
-  --glass-border: rgba(255, 255, 255, 0.72);
-  --glass-blur: 18px;
   --font-sans: "HarmonyOS Sans SC", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-family: var(--font-sans);
   font-synthesis: weight;
@@ -89,12 +85,12 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid rgba(239, 158, 116, 0.8);
+  outline: 3px solid var(--accent-warm);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: rgba(38, 114, 91, 0.18);
+  background: var(--accent-soft);
   color: var(--text-primary);
 }
 
@@ -144,18 +140,16 @@ select:focus-visible {
   padding: 0 13px;
   border: 1px solid var(--line-color);
   border-radius: 999px;
-  background: rgba(255, 254, 250, 0.55);
+  background: var(--bg-card);
   color: var(--text-primary);
   cursor: pointer;
   font-size: 11px;
   font-weight: 650;
   transition: border-color var(--motion-control) var(--ease-out), background-color var(--motion-control) var(--ease-out), transform var(--motion-fast) var(--ease-out);
-  backdrop-filter: blur(12px) saturate(1.12);
-  -webkit-backdrop-filter: blur(12px) saturate(1.12);
 }
 
 .language-trigger:hover {
-  border-color: rgba(38, 114, 91, 0.35);
+  border-color: var(--accent-color);
   background: var(--bg-card);
 }
 
@@ -183,16 +177,13 @@ select:focus-visible {
   min-width: 164px;
   gap: 3px;
   padding: 6px;
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--line-color);
   border-radius: 15px;
-  background: var(--glass-light);
-  box-shadow: 0 16px 38px rgba(28, 41, 37, 0.15);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
-  opacity: 0;
+  background: var(--bg-card);
+  visibility: hidden;
   transform: translateY(-8px) scale(0.975);
   transform-origin: top right;
-  transition: opacity var(--motion-menu) var(--ease-out), transform var(--motion-menu) var(--ease-out);
+  transition: transform var(--motion-menu) var(--ease-out), visibility 0s linear var(--motion-menu);
 }
 
 .language-control.without-motion .language-chevron,
@@ -205,8 +196,9 @@ select:focus-visible {
 }
 
 .language-menu[data-open="true"] {
-  opacity: 1;
+  visibility: visible;
   transform: translateY(0) scale(1);
+  transition: transform var(--motion-menu) var(--ease-out), visibility 0s;
 }
 
 .language-option {
@@ -228,22 +220,22 @@ select:focus-visible {
 
 .language-option:hover,
 .language-option:focus-visible {
-  background: rgba(38, 114, 91, 0.08);
+  background: #eaf2ed;
 }
 
 .language-option[aria-selected="true"] {
-  background: rgba(38, 114, 91, 0.1);
+  background: var(--accent-soft);
   color: var(--accent-strong);
   font-weight: 700;
 }
 
 .language-option-check {
   margin-left: auto;
-  opacity: 0;
+  visibility: hidden;
 }
 
 .language-option[aria-selected="true"] .language-option-check {
-  opacity: 1;
+  visibility: visible;
 }
 
 .speed-control .language-trigger:focus-visible {
@@ -313,7 +305,7 @@ select:focus-visible {
   .language-menu {
     background: var(--bg-card);
     transform: none !important;
-    transition: opacity 140ms ease-out !important;
+    transition: none !important;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }

@@ -58,6 +58,7 @@ Dreary-IELTS/
 
 * **Path Safety**: Use root-relative paths (`/assets/...`, `/data/...`, `/locales/...`, `/listening/`) or carefully verified relative paths so both `/index.html` and `/listening/index.html` load resources reliably.
 * **Audio Naming**: Enforce lowercase alphanumeric kebab-case filenames for audio assets (e.g., `001-sample-song-full.mp3`, `001-sample-song-prep.mp3`) to avoid URL encoding issues on Linux/Nginx servers. Keep each display title and its full/prep lyrics in that song's JSON file under `data/listening/`.
+* **Brand Mark**: Use `/assets/images/logo.svg#brand-wordmark` as one complete brand mark in the homepage header, homepage footer, and listening sidebar. Keep the existing inline `<svg><use href="/assets/images/logo.svg#brand-wordmark"></use></svg>` pattern so the page's `--brand-*` CSS variables preserve the established colors, and size it with the existing logo classes. Keep the separate “Listening” sidebar label beside the mark as specified; do not rebuild the logo from separate icon and text elements.
 
 ---
 
