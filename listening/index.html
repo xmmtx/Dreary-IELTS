@@ -57,6 +57,16 @@
               <h1 id="current-track-title" data-i18n="listening.loading">Loading practice…</h1>
             </div>
           </div>
+          <div class="version-switch" role="group" aria-label="Audio version" data-i18n-attr="aria-label:player.versionGroup">
+            <button class="version-button" id="version-prep" type="button" data-version="prep" aria-pressed="true">
+              <span data-i18n="player.prep">Prep version</span>
+              <span class="version-duration" data-i18n="player.prepTag">WARM-UP</span>
+            </button>
+            <button class="version-button" id="version-full" type="button" data-version="full" aria-pressed="false">
+              <span data-i18n="player.full">Full version</span>
+              <span class="version-duration" data-i18n="player.fullTag">FULL</span>
+            </button>
+          </div>
           <div class="practice-header-actions">
               <a class="back-home" href="/" aria-label="Back to home" data-i18n-attr="aria-label:nav.home"><span aria-hidden="true">↖</span><span data-i18n="nav.home">Home</span></a>
             <div class="language-control language-control-dark" data-language-picker>
@@ -76,16 +86,6 @@
 
         <section class="player-panel" aria-label="Audio player" data-i18n-attr="aria-label:player.audioPlayer">
           <div class="player-topline">
-            <div class="version-switch" role="group" aria-label="Audio version" data-i18n-attr="aria-label:player.versionGroup">
-              <button class="version-button" id="version-prep" type="button" data-version="prep" aria-pressed="true">
-                <span data-i18n="player.prep">Prep version</span>
-                <span class="version-duration" data-i18n="player.prepTag">WARM-UP</span>
-              </button>
-              <button class="version-button" id="version-full" type="button" data-version="full" aria-pressed="false">
-                <span data-i18n="player.full">Full version</span>
-                <span class="version-duration" data-i18n="player.fullTag">FULL</span>
-              </button>
-            </div>
             <span class="player-status" id="player-status"><i></i><span data-i18n="player.ready">Ready to practice</span></span>
           </div>
 
@@ -108,15 +108,18 @@
               <span class="timecode" id="total-time">0:00</span>
             </div>
             <div class="audio-options">
-              <label class="speed-control">
-                <span class="sr-only" data-i18n="player.speedLabel">Playback speed</span>
-                <select id="playback-speed" aria-label="Playback speed" disabled>
-                  <option value="0.75">0.75×</option>
-                  <option value="1" selected>1.0×</option>
-                  <option value="1.25">1.25×</option>
-                  <option value="1.5">1.5×</option>
-                </select>
-              </label>
+              <div class="language-control language-control-dark speed-control" id="speed-control">
+                <button class="language-trigger" id="playback-speed-trigger" type="button" aria-label="Playback speed" aria-haspopup="listbox" aria-expanded="false" aria-controls="playback-speed-options" data-i18n-attr="aria-label:player.speedLabel" disabled>
+                  <span id="playback-speed-current">1.0×</span>
+                  <svg class="language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg>
+                </button>
+                <div class="language-menu" id="playback-speed-options" role="listbox" aria-label="Playback speed" data-i18n-attr="aria-label:player.speedLabel" hidden>
+                  <button class="language-option" type="button" role="option" data-speed="0.75" aria-selected="false"><span>0.75×</span><span class="language-option-check" aria-hidden="true">✓</span></button>
+                  <button class="language-option" type="button" role="option" data-speed="1" aria-selected="true"><span>1.0×</span><span class="language-option-check" aria-hidden="true">✓</span></button>
+                  <button class="language-option" type="button" role="option" data-speed="1.25" aria-selected="false"><span>1.25×</span><span class="language-option-check" aria-hidden="true">✓</span></button>
+                  <button class="language-option" type="button" role="option" data-speed="1.5" aria-selected="false"><span>1.5×</span><span class="language-option-check" aria-hidden="true">✓</span></button>
+                </div>
+              </div>
               <button class="restart-button" id="restart-button" type="button" aria-label="Restart audio" title="Restart audio" disabled><span aria-hidden="true">↺</span><span data-i18n="player.restart">Restart</span></button>
             </div>
           </div>

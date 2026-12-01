@@ -4,6 +4,7 @@
   const PREFS_KEY = "dreary-ielts:preferences";
   const ANSWER_PREFIX = "dreary-ielts:answers:";
   const FONT_SIZES = ["small", "medium", "large"];
+  const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5];
   const $ = function (selector) { return document.querySelector(selector); };
   const app = $("#listening-app");
   const audio = new Audio();
@@ -33,7 +34,7 @@
     activeId: "",
     version: preferences.version === "full" ? "full" : "prep",
     fontSize: FONT_SIZES.includes(preferences.fontSize) ? preferences.fontSize : "medium",
-    playbackRate: [0.75, 1, 1.25, 1.5].includes(Number(preferences.playbackRate)) ? Number(preferences.playbackRate) : 1,
+    playbackRate: PLAYBACK_RATES.includes(Number(preferences.playbackRate)) ? Number(preferences.playbackRate) : 1,
     searchQuery: "",
     answers: [],
     checked: false,
@@ -465,8 +466,116 @@
   }
 
   function setAudioControlsEnabled(enabled) {
-    ["play-button", "rewind-button", "forward-button", "restart-button", "playback-speed", "audio-scrubber"].forEach(function (id) {
+    ["play-button", "rewind-button", "forward-button", "restart-button", "playback-speed-trigger", "audio-scrubber"].forEach(function (id) {
       $("#" + id).disabled = !enabled;
+    });
+  }
+
+  function updatePlaybackRateControl() {
+    const label = state.playbackRate === 1 ? "1.0×" : String(state.playbackRate) + "×";
+    $("#playback-speed-current").textContent = label;
+    document.querySelectorAll("#playback-speed-options [data-speed]").forEach(function (option) {
+      option.setAttribute("aria-selected", Number(option.dataset.speed) === state.playbackRate ? "true" : "false");
+    });
+  }
+
+  function setSpeedMenuOpen(open, returnFocus, immediate) {
+    const picker = $("#speed-control");
+    const trigger = $("#playback-speed-trigger");
+    const menu = $("#playback-speed-options");
+    if (!picker || !trigger || !menu) return;
+    if (picker.closeTimer) window.clearTimeout(picker.closeTimer);
+
+    if (open) {
+      menu.hidden = false;
+      picker.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+      if (immediate) picker.classList.add("without-motion");
+      if (immediate) menu.setAttribute("data-open", "true");
+      window.requestAnimationFrame(function () {
+        if (immediate) window.requestAnimationFrame(function () { picker.classList.remove("without-motion"); });
+        else if (picker.classList.contains("is-open")) menu.setAttribute("data-open", "true");
+      });
+      return;
+    }
+
+    if (immediate) picker.classList.add("without-motion");
+    picker.classList.remove("is-open");
+    trigger.setAttribute("aria-expanded", "false");
+    menu.removeAttribute("data-open");
+    if (immediate) {
+      menu.hidden = true;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () { picker.classList.remove("without-motion"); });
+      });
+    } else {
+      picker.closeTimer = window.setTimeout(function () {
+        if (!picker.classList.contains("is-open")) menu.hidden = true;
+      }, 180);
+    }
+    if (returnFocus) trigger.focus();
+  }
+
+  function choosePlaybackRate(rate) {
+    const value = Number(rate);
+    if (!PLAYBACK_RATES.includes(value)) return;
+    state.playbackRate = value;
+    audio.playbackRate = value;
+    updatePlaybackRateControl();
+    savePreferences();
+  }
+
+  function wirePlaybackRatePicker() {
+    const picker = $("#speed-control");
+    const trigger = $("#playback-speed-trigger");
+    const options = Array.from(picker.querySelectorAll("[data-speed]"));
+
+    trigger.addEventListener("click", function (event) {
+      setSpeedMenuOpen(trigger.getAttribute("aria-expanded") !== "true", false, event.detail === 0);
+    });
+    trigger.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && trigger.getAttribute("aria-expanded") === "true") {
+        event.preventDefault();
+        event.stopPropagation();
+        setSpeedMenuOpen(false, true, true);
+        return;
+      }
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      setSpeedMenuOpen(true, false, true);
+      const selected = options.find(function (option) { return Number(option.dataset.speed) === state.playbackRate; });
+      (selected || options[0])?.focus();
+    });
+
+    options.forEach(function (option, index) {
+      option.addEventListener("click", function (event) {
+        choosePlaybackRate(option.dataset.speed);
+        setSpeedMenuOpen(false, true, event.detail === 0);
+      });
+      option.addEventListener("keydown", function (event) {
+        let nextIndex = index;
+        if (event.key === "ArrowDown") nextIndex = (index + 1) % options.length;
+        else if (event.key === "ArrowUp") nextIndex = (index - 1 + options.length) % options.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = options.length - 1;
+        else if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          setSpeedMenuOpen(false, true, true);
+          return;
+        } else if (event.key === "Tab") {
+          setSpeedMenuOpen(false, false, true);
+          return;
+        } else return;
+        event.preventDefault();
+        options[nextIndex].focus();
+      });
+    });
+
+    document.addEventListener("pointerdown", function (event) {
+      if (picker.classList.contains("is-open") && !picker.contains(event.target)) {
+        setSpeedMenuOpen(false, false, false);
+      }
     });
   }
 
@@ -523,11 +632,7 @@
     $("#rewind-button").addEventListener("click", function () { setPlaybackPosition(audio.currentTime - 5); });
     $("#forward-button").addEventListener("click", function () { setPlaybackPosition(audio.currentTime + 5); });
     $("#restart-button").addEventListener("click", function () { setPlaybackPosition(mediaStart()); });
-    $("#playback-speed").addEventListener("change", function (event) {
-      state.playbackRate = Number(event.target.value) || 1;
-      audio.playbackRate = state.playbackRate;
-      savePreferences();
-    });
+    wirePlaybackRatePicker();
     $("#audio-scrubber").addEventListener("input", function (event) {
       const start = mediaStart();
       const end = mediaEnd();
@@ -621,7 +726,7 @@
 
   async function initialize() {
     if (i18n()) await i18n().ready;
-    $("#playback-speed").value = String(state.playbackRate);
+    updatePlaybackRateControl();
     try {
       const response = await fetch("/data/listening.json", { cache: "no-cache" });
       if (!response.ok) throw new Error("Unable to load exercise data");

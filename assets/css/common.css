@@ -238,7 +238,7 @@ select:focus-visible {
   opacity: 1;
 }
 
-.speed-control select:focus-visible {
+.speed-control .language-trigger:focus-visible {
   outline-offset: 2px;
 }
 
