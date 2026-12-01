@@ -37,8 +37,7 @@
     playbackRate: PLAYBACK_RATES.includes(Number(preferences.playbackRate)) ? Number(preferences.playbackRate) : 1,
     searchQuery: "",
     answers: [],
-    checked: false,
-    audioError: false
+    checked: false
   };
 
   function i18n() {
@@ -433,22 +432,10 @@
     $("#total-time").textContent = formatTime(duration);
   }
 
-  function setPlayerState(name) {
-    const status = $("#player-status");
-    status.classList.toggle("is-playing", name === "playing");
-    status.classList.toggle("is-error", name === "error");
-    const label = name === "playing" ? t("player.playing") : name === "paused" ? t("player.paused") : name === "error" ? t("player.audioError") : t("player.ready");
-    status.lastElementChild.textContent = label;
-  }
-
   function configureAudio() {
     const version = activeVersion();
     const source = version && typeof version.audio === "string" ? version.audio.trim() : "";
     audio.pause();
-    state.audioError = false;
-    $("#audio-message").hidden = false;
-    $("#audio-message").textContent = t("player.audioMissing");
-    setPlayerState("ready");
 
     if (!source) {
       audio.removeAttribute("src");
@@ -594,10 +581,8 @@
       try {
         await audio.play();
       } catch (error) {
-        state.audioError = true;
-        setPlayerState("error");
-        $("#audio-message").hidden = false;
-        $("#audio-message").textContent = t("player.audioError");
+        console.error("Unable to play listening audio.", error);
+        updateDynamicLabels();
       }
     } else {
       audio.pause();
@@ -667,14 +652,11 @@
         renderLyrics();
         $("#paper-version-label").textContent = t(state.version === "full" ? "player.fullTag" : "player.prepTag");
       }
-      $("#audio-message").textContent = state.audioError ? t("player.audioError") : t("player.audioMissing");
-      setPlayerState(audio.src ? (audio.paused ? "paused" : "playing") : "ready");
       updateDynamicLabels();
     });
     audio.addEventListener("loadedmetadata", function () {
       const start = mediaStart();
       if (start > 0 && audio.currentTime < start) audio.currentTime = start;
-      $("#audio-message").hidden = true;
       updateProgress();
     });
     audio.addEventListener("timeupdate", function () {
@@ -686,31 +668,25 @@
       updateProgress();
     });
     audio.addEventListener("play", function () {
-      $("#audio-message").hidden = true;
-      setPlayerState("playing");
       updateDynamicLabels();
     });
     audio.addEventListener("pause", function () {
-      setPlayerState("paused");
       updateDynamicLabels();
     });
     audio.addEventListener("ended", function () {
-      setPlayerState("ready");
+      updateDynamicLabels();
       updateProgress();
     });
     audio.addEventListener("error", function () {
       if (!audio.src) return;
-      state.audioError = true;
-      setPlayerState("error");
-      $("#audio-message").hidden = false;
-      $("#audio-message").textContent = t("player.audioError");
+      console.error("Unable to load listening audio.", audio.error);
     });
   }
 
   function updateDynamicLabels() {
     const playLabel = audio.paused ? t("player.play") : t("player.pause");
     $("#play-label").textContent = playLabel;
-    $(".play-glyph").textContent = audio.paused ? "▶" : "Ⅱ";
+    $("#play-button").classList.toggle("is-playing", !audio.paused);
     $("#play-button").setAttribute("aria-label", playLabel);
     $("#play-button").title = playLabel;
     $("#rewind-button").setAttribute("aria-label", t("player.rewind"));
@@ -745,8 +721,6 @@
       $("#current-track-index").textContent = "—";
       $("#exercise-list").textContent = t("listening.loadError");
       $("#lyric-lines").textContent = t("listening.loadError");
-      $("#audio-message").textContent = t("listening.loadError");
-      $("#audio-message").hidden = false;
       setAudioControlsEnabled(false);
     }
   }

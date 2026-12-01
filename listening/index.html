@@ -7,10 +7,10 @@
     <meta name="description" content="Practice English listening with focused lyric gap-fills.">
     <title data-i18n="pageTitle.listening">Listening Practice — Dreary IELTS</title>
     <link rel="icon" href="/assets/images/Favicon.svg" type="image/svg+xml" sizes="any">
-    <link rel="stylesheet" href="/assets/css/common.css">
-    <link rel="stylesheet" href="/assets/css/listening.css">
+    <link rel="stylesheet" href="/assets/css/common.css?v=player-ui-20261201">
+    <link rel="stylesheet" href="/assets/css/listening.css?v=player-ui-20261201">
     <script src="/assets/js/i18n.js" defer></script>
-    <script src="/assets/js/listening.js?v=fa0d9c0" defer></script>
+    <script src="/assets/js/listening.js?v=player-ui-20261201" defer></script>
   </head>
   <body class="listening-page">
     <div class="listening-app" id="listening-app">
@@ -85,21 +85,28 @@
         </header>
 
         <section class="player-panel" aria-label="Audio player" data-i18n-attr="aria-label:player.audioPlayer">
-          <div class="player-topline">
-            <span class="player-status" id="player-status"><i></i><span data-i18n="player.ready">Ready to practice</span></span>
-          </div>
-
           <div class="audio-controls">
             <div class="transport-controls">
               <button class="icon-button" id="rewind-button" type="button" aria-label="Rewind 5 seconds" title="Rewind 5 seconds" disabled>
-                <span class="skip-icon skip-back" aria-hidden="true"><b>5</b></span>
+                <svg class="skip-glyph skip-back" viewBox="0 0 24 24" aria-hidden="true">
+                  <g class="skip-arrow"><path d="M3.7 12a8.3 8.3 0 1 0 2.4-5.9L3.7 8.5"/><path d="M3.7 3.8v4.7h4.7"/></g>
+                  <text class="skip-number" x="12" y="15.1">5</text>
+                </svg>
               </button>
               <button class="play-button" id="play-button" type="button" aria-label="Play audio" title="Play audio" disabled>
-                <span class="play-glyph" aria-hidden="true">▶</span>
+                <span class="play-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path class="play-mark" d="M7.2 4.8c-.8-.5-1.8.1-1.8 1v12.4c0 .9 1 1.5 1.8 1l10.6-6.2a1.2 1.2 0 0 0 0-2L7.2 4.8Z"/>
+                    <g class="pause-mark"><rect x="6.5" y="5" width="4.5" height="14" rx="1.7"/><rect x="13" y="5" width="4.5" height="14" rx="1.7"/></g>
+                  </svg>
+                </span>
                 <span class="sr-only" id="play-label" data-i18n="player.play">Play</span>
               </button>
               <button class="icon-button" id="forward-button" type="button" aria-label="Forward 5 seconds" title="Forward 5 seconds" disabled>
-                <span class="skip-icon skip-forward" aria-hidden="true"><b>5</b></span>
+                <svg class="skip-glyph skip-forward" viewBox="0 0 24 24" aria-hidden="true">
+                  <g class="skip-arrow"><path d="M3.7 12a8.3 8.3 0 1 0 2.4-5.9L3.7 8.5"/><path d="M3.7 3.8v4.7h4.7"/></g>
+                  <text class="skip-number" x="12" y="15.1">5</text>
+                </svg>
               </button>
             </div>
             <div class="timeline">
@@ -123,7 +130,6 @@
               <button class="restart-button" id="restart-button" type="button" aria-label="Restart audio" title="Restart audio" disabled><span aria-hidden="true">↺</span><span data-i18n="player.restart">Restart</span></button>
             </div>
           </div>
-          <p class="audio-message" id="audio-message" role="status" data-i18n="player.audioMissing">Audio for this sample has not been added yet. Add a licensed audio file to the exercise data to enable playback.</p>
         </section>
 
         <section class="practice-body" aria-labelledby="lyrics-heading">
