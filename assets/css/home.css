@@ -12,6 +12,9 @@
   justify-content: space-between;
   margin: 0 auto;
   border-bottom: 1px solid rgba(34, 49, 41, 0.1);
+  background: rgba(245, 243, 237, 0.72);
+  backdrop-filter: blur(18px) saturate(1.14);
+  -webkit-backdrop-filter: blur(18px) saturate(1.14);
 }
 
 .main-nav,
@@ -212,6 +215,46 @@
     linear-gradient(145deg, #dce9db 0%, #e9e8d6 58%, #d5e2d8 100%);
 }
 
+@keyframes home-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-art-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: home-rise-in 520ms var(--ease-out) both;
+  }
+
+  .hero-copy > :nth-child(1) { animation-delay: 20ms; }
+  .hero-copy > :nth-child(2) { animation-delay: 75ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 125ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 175ms; }
+  .hero-copy > :nth-child(5) { animation-delay: 225ms; }
+
+  .hero-art {
+    animation: home-art-in 720ms var(--ease-out) 70ms both;
+  }
+}
+
 .hero-art::before {
   position: absolute;
   right: -13%;
@@ -297,9 +340,10 @@
   padding: 20px 22px 18px;
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 18px;
-  background: rgba(255, 254, 250, 0.88);
+  background: rgba(255, 254, 250, 0.74);
   box-shadow: 0 24px 70px rgba(31, 63, 48, 0.16);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(20px) saturate(1.18);
+  -webkit-backdrop-filter: blur(20px) saturate(1.18);
   transform: translateY(40px) rotate(-3deg);
 }
 
@@ -494,7 +538,9 @@
   overflow: hidden;
   border: 1px solid var(--line-color);
   border-radius: var(--radius-medium);
-  background: rgba(255, 254, 250, 0.62);
+  background: rgba(255, 254, 250, 0.7);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
 }
 
 .feature-card-dark {
@@ -626,6 +672,13 @@
   .feature-card:not(.feature-card-dark) {
     background: #fffefa;
     backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .site-header {
+    background: var(--bg-primary);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 

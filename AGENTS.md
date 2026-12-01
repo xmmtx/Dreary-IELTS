@@ -51,12 +51,13 @@ Dreary-IELTS/
 │   ├── zh-TW.json              # Traditional Chinese UI strings
 │   └── en.json                 # English UI strings
 └── data/
-    └── listening.json          # Structured song library with Full ("full") and Prep ("prep") versions
+    ├── listening.json          # Catalog of root-relative per-song JSON paths
+    └── listening/              # One complete exercise JSON file per song
 
 ```
 
 * **Path Safety**: Use root-relative paths (`/assets/...`, `/data/...`, `/locales/...`, `/listening/`) or carefully verified relative paths so both `/index.html` and `/listening/index.html` load resources reliably.
-* **Audio Naming**: Enforce lowercase alphanumeric kebab-case filenames for audio assets (e.g., `001-sample-song-full.mp3`, `001-sample-song-prep.mp3`) to avoid URL encoding issues on Linux/Nginx servers, while keeping display titles in `data/listening.json`.
+* **Audio Naming**: Enforce lowercase alphanumeric kebab-case filenames for audio assets (e.g., `001-sample-song-full.mp3`, `001-sample-song-prep.mp3`) to avoid URL encoding issues on Linux/Nginx servers. Keep each display title and its full/prep lyrics in that song's JSON file under `data/listening/`.
 
 ---
 
@@ -85,7 +86,7 @@ Implement a full-viewport (`100vh`) two-column App Shell layout with independent
 
 
 * **Center Area (Lyric Cloze Content)**:
-* Renders song lyrics parsed from structured JSON data (`data/listening.json`) for the currently selected version (`full` or `prep`).
+* Renders song lyrics from the selected song JSON referenced by the catalog at `data/listening.json`, using that song's `full` or `prep` version.
 * Gaps/blanks (e.g., `"I'm in love with the {{shape}} of you"`) are rendered as inline `<input type="text">` fields directly within the lyric lines.
 * Pressing `Enter` or `Tab` inside a blank smoothly focuses the next blank.
 * Visual feedback upon checking answers (green border/text for correct, red for incorrect with the correct answer revealed nearby).
@@ -112,6 +113,6 @@ Implement a full-viewport (`100vh`) two-column App Shell layout with independent
 
 ## 4. Data Schema, State Persistence & Code Quality
 
-* **Data Schema (`data/listening.json`)**: Each exercise item should contain `id`, `index`, `title`, and separate `versions` objects (`full` and `prep`), where each version has its own `audio` path (plus optional `startSec`/`endSec` if sharing one audio file) and `lyrics` lines with `{{answer}}` placeholders.
+* **Data Schema**: `data/listening.json` lists root-relative paths to song files. Each `data/listening/<song>.json` contains one exercise with `id`, `index`, `title`, and separate `versions` objects (`full` and `prep`); each version has its own `audio` path (plus optional `startSec`/`endSec` when sharing one audio file) and `lyrics` lines with `{{answer}}` placeholders.
 * **State Persistence**: Use `localStorage` to save user preferences (selected language `zh-CN`/`zh-TW`/`en`, font size setting, preferred version `full`/`prep`, and draft/completed answers keyed per track + version) without requiring a login system.
 * **Theme Extensibility**: Keep CSS variables clean and semantic (`--bg-primary`, `--text-primary`, `--accent-color`, etc.) in `assets/css/common.css` to make future Phase 2 theme extensions (Liquid Glass and High-Contrast Exam themes) straightforward.

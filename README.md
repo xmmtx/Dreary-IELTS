@@ -10,7 +10,7 @@ A static IELTS self-study and small-group tutoring platform. The current MVP foc
 - Browser-local preferences and answers. No accounts, backend, database, or build step.
 - Responsive static files suitable for direct Nginx hosting.
 
-The exercise library currently contains original demonstration lyrics and no audio files. Add audio that you have permission to use under assets/audio/, then set the matching audio path in data/listening.json. The player will enable itself when a path is present.
+The exercise library currently contains original demonstration lyrics and no audio files. Add audio that you have permission to use under `assets/audio/`, then set the matching audio path in that song's JSON file under `data/listening/`. The player will enable itself when a path is present.
 
 ## Preview locally
 
@@ -22,7 +22,7 @@ Then open http://localhost:8000/. The pages fetch JSON dictionaries and exercise
 
 ## Content format
 
-Each exercise in data/listening.json has an id, index, title, and separate full and prep versions. Each version can point to a separate audio file and contains lyric lines with {{answer}} gaps. Use lowercase kebab-case names for audio files:
+`data/listening.json` is the catalog of song JSON paths. Each file in `data/listening/` contains one exercise with an id, index, title, and separate full and prep versions. Each version can point to a separate audio file and contains lyric lines with `{{answer}}` gaps. To add a song, create one JSON file and add its root-relative path to the catalog. Use lowercase kebab-case names for audio files:
 
     assets/audio/001-first-quiet-hour-full.mp3
     assets/audio/001-first-quiet-hour-prep.mp3
@@ -34,4 +34,5 @@ Each exercise in data/listening.json has an id, index, title, and separate full 
 - assets/css/ — shared, home, and listening styles
 - assets/js/ — language loader and page behavior
 - locales/ — UI text for zh-CN, zh-TW, and en
-- data/listening.json — exercise and lyric data
+- data/listening.json — catalog of song JSON files
+- data/listening/*.json — one complete exercise per file

@@ -102,6 +102,19 @@
     return Array.from(picker.querySelectorAll("[data-language-option]"));
   }
 
+  function menuCloseDelay(menu) {
+    const style = window.getComputedStyle(menu);
+    const toMilliseconds = function (value) {
+      const amount = Number.parseFloat(value) || 0;
+      return value.trim().endsWith("ms") ? amount : amount * 1000;
+    };
+    const durations = style.transitionDuration.split(",").map(toMilliseconds);
+    const delays = style.transitionDelay.split(",").map(toMilliseconds);
+    return Math.max.apply(null, durations.map(function (duration, index) {
+      return duration + delays[index % delays.length];
+    })) + 24;
+  }
+
   function setPickerOpen(picker, open, returnFocus, immediate) {
     const trigger = picker.querySelector(".language-trigger");
     const menu = picker.querySelector(".language-menu");
@@ -133,7 +146,7 @@
     } else {
       picker.closeTimer = window.setTimeout(function () {
         if (!picker.classList.contains("is-open")) menu.hidden = true;
-      }, 180);
+      }, menuCloseDelay(menu));
     }
     if (returnFocus) trigger.focus();
   }

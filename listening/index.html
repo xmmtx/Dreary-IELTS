@@ -7,10 +7,10 @@
     <meta name="description" content="Practice English listening with focused lyric gap-fills.">
     <title data-i18n="pageTitle.listening">Listening Practice — Dreary IELTS</title>
     <link rel="icon" href="/assets/images/Favicon.svg" type="image/svg+xml" sizes="any">
-    <link rel="stylesheet" href="/assets/css/common.css?v=player-ui-20261201">
-    <link rel="stylesheet" href="/assets/css/listening.css?v=player-ui-20261201">
-    <script src="/assets/js/i18n.js" defer></script>
-    <script src="/assets/js/listening.js?v=player-ui-20261201" defer></script>
+    <link rel="stylesheet" href="/assets/css/common.css?v=exercise-glass-20261201">
+    <link rel="stylesheet" href="/assets/css/listening.css?v=exercise-glass-20261201">
+    <script src="/assets/js/i18n.js?v=exercise-glass-20261201" defer></script>
+    <script src="/assets/js/listening.js?v=exercise-glass-20261201" defer></script>
   </head>
   <body class="listening-page">
     <div class="listening-app" id="listening-app">
@@ -57,7 +57,7 @@
               <h1 id="current-track-title" data-i18n="listening.loading">Loading practice…</h1>
             </div>
           </div>
-          <div class="version-switch" role="group" aria-label="Audio version" data-i18n-attr="aria-label:player.versionGroup">
+          <div class="version-switch" data-active-version="prep" role="group" aria-label="Audio version" data-i18n-attr="aria-label:player.versionGroup">
             <button class="version-button" id="version-prep" type="button" data-version="prep" aria-pressed="true">
               <span data-i18n="player.prep">Prep version</span>
               <span class="version-duration" data-i18n="player.prepTag">WARM-UP</span>
@@ -141,7 +141,7 @@
               </div>
               <p class="lyrics-instructions" data-i18n="lyrics.instructions">Listen once for the feeling, then fill in the words you hear. Press Enter or Tab to move to the next gap.</p>
             </div>
-            <div class="lyrics-paper">
+            <div class="lyrics-paper" id="lyrics-paper">
               <div class="paper-meta"><span data-i18n="lyrics.transcript">PRACTICE LYRICS</span><span class="paper-divider"></span><span id="paper-version-label">PREP</span></div>
               <div class="lyric-lines font-medium" id="lyric-lines" aria-live="polite">
                 <p class="lyrics-placeholder" data-i18n="listening.loadingLines">Preparing your exercise…</p>

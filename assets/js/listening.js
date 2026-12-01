@@ -270,13 +270,14 @@
   function clearFeedback() {
     const feedback = $("#answer-feedback");
     feedback.textContent = "";
-    feedback.classList.remove("is-success", "is-error");
+    feedback.classList.remove("is-success", "is-error", "is-visible");
   }
 
   function showFeedback(message, tone) {
     const feedback = $("#answer-feedback");
     feedback.textContent = message;
     feedback.classList.remove("is-success", "is-error");
+    feedback.classList.add("is-visible");
     if (tone) feedback.classList.add("is-" + tone);
   }
 
@@ -336,10 +337,10 @@
     state.activeId = exercise.id;
     state.answers = loadAnswers(exercise.id, state.version);
     state.checked = false;
-    renderExercise();
+    renderExercise(true);
   }
 
-  function renderExercise() {
+  function renderExercise(animate) {
     const exercise = activeExercise();
     if (!exercise) return;
     $("#current-track-index").textContent = String(exercise.index).padStart(2, "0");
@@ -353,11 +354,34 @@
     document.querySelectorAll(".version-button").forEach(function (button) {
       button.setAttribute("aria-pressed", button.dataset.version === state.version ? "true" : "false");
     });
+    $(".version-switch").dataset.activeVersion = state.version;
     renderExerciseList();
     renderLyrics();
     configureAudio();
     savePreferences();
     updateDynamicLabels();
+    if (animate) animatePracticeSwitch();
+  }
+
+  function animatePracticeSwitch() {
+    if (!Element.prototype.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    [
+      { element: $("#current-track-title"), duration: 220, delay: 0, from: "translateX(7px)" },
+      { element: $(".lyrics-paper"), duration: 320, delay: 24, from: "translateY(10px) scale(0.992)" },
+      { element: $("#track-position"), duration: 240, delay: 36, from: "translateY(4px)" }
+    ].forEach(function (item) {
+      if (!item.element) return;
+      item.element.getAnimations().forEach(function (animation) { animation.cancel(); });
+      item.element.animate([
+        { opacity: 0, transform: item.from },
+        { opacity: 1, transform: "translate(0, 0) scale(1)" }
+      ], {
+        duration: item.duration,
+        delay: item.delay,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+      });
+    });
   }
 
   function setVersion(version) {
@@ -367,7 +391,7 @@
     state.version = version;
     state.answers = loadAnswers(state.activeId, version);
     state.checked = false;
-    renderExercise();
+    renderExercise(true);
   }
 
   function closeSidebar() {
@@ -466,6 +490,19 @@
     });
   }
 
+  function menuCloseDelay(menu) {
+    const style = window.getComputedStyle(menu);
+    const toMilliseconds = function (value) {
+      const amount = Number.parseFloat(value) || 0;
+      return value.trim().endsWith("ms") ? amount : amount * 1000;
+    };
+    const durations = style.transitionDuration.split(",").map(toMilliseconds);
+    const delays = style.transitionDelay.split(",").map(toMilliseconds);
+    return Math.max.apply(null, durations.map(function (duration, index) {
+      return duration + delays[index % delays.length];
+    })) + 24;
+  }
+
   function setSpeedMenuOpen(open, returnFocus, immediate) {
     const picker = $("#speed-control");
     const trigger = $("#playback-speed-trigger");
@@ -498,7 +535,7 @@
     } else {
       picker.closeTimer = window.setTimeout(function () {
         if (!picker.classList.contains("is-open")) menu.hidden = true;
-      }, 180);
+      }, menuCloseDelay(menu));
     }
     if (returnFocus) trigger.focus();
   }
@@ -651,6 +688,7 @@
         });
         renderLyrics();
         $("#paper-version-label").textContent = t(state.version === "full" ? "player.fullTag" : "player.prepTag");
+        animatePracticeSwitch();
       }
       updateDynamicLabels();
     });
@@ -707,7 +745,15 @@
       const response = await fetch("/data/listening.json", { cache: "no-cache" });
       if (!response.ok) throw new Error("Unable to load exercise data");
       const data = await response.json();
-      state.exercises = Array.isArray(data.exercises) ? data.exercises : [];
+      const exerciseFiles = Array.isArray(data.exercises) ? data.exercises : [];
+      state.exercises = await Promise.all(exerciseFiles.map(async function (file) {
+        if (typeof file !== "string" || !file.startsWith("/data/listening/") || !file.endsWith(".json")) {
+          throw new Error("Invalid exercise file reference");
+        }
+        const exerciseResponse = await fetch(file, { cache: "no-cache" });
+        if (!exerciseResponse.ok) throw new Error("Unable to load exercise file: " + file);
+        return exerciseResponse.json();
+      }));
       if (state.exercises.length === 0) throw new Error("Exercise library is empty");
       const preferredId = preferences.exerciseId;
       state.activeId = state.exercises.some(function (exercise) { return exercise.id === preferredId; })
